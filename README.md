@@ -1,32 +1,28 @@
-# Arcadium Client (Demo UI)
+# Arcadium Client (Next.js + TypeScript)
 
-A minimal, static demo UI for Arcadium.
+Minimal demo UI for Arcadium.
 
 ## What it does
-- Shows the **OpsMeeting Machine** skill (loaded from `Arcadium-Services` repo)
-- Lets you paste **Goal** + **Meeting notes**
-- Calls the **OpsMeeting Agent** API (`/generate`) and displays the structured output
+- Loads and displays the **OpsMeeting Machine** skill (from Arcadium-Services)
+- Lets you paste a **Goal** + **Meeting notes**
+- Calls the **OpsMeeting Agent** API (`POST /generate`) and shows the structured execution plan
 
-## Configure
-Edit `config.js`:
-- `API_BASE` → where your opsmeeting-agent service is hosted (e.g. `https://YOUR_DOMAIN`)
-- `SKILL_URL` → raw GitHub URL for the skill markdown
-
-## Run locally
-Any static server works:
+## Setup
 
 ```bash
-python3 -m http.server 5173
-# then open http://localhost:5173
+npm i
+cp .env.example .env.local
+npm run dev
 ```
 
-Or use `npx serve`:
-```bash
-npx serve .
-```
+Open: http://localhost:3000
+
+## Config
+Edit `.env.local`:
+- `NEXT_PUBLIC_API_BASE` → where your opsmeeting-agent service is hosted
+- `NEXT_PUBLIC_SKILL_URL` → raw GitHub URL to the skill markdown
 
 ## Deploy
-- GitHub Pages (Settings → Pages → deploy from branch)
-- Vercel static
+- Vercel (recommended)
 - Netlify
 
